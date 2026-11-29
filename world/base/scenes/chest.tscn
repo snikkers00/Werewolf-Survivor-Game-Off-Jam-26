@@ -1,0 +1,68 @@
+[gd_scene format=3 uid="uid://ck0rqtogp3b6o"]
+
+[ext_resource type="PackedScene" uid="uid://co7wlh3d08wgy" path="res://world/base/models/chest.fbx" id="1_gju13"]
+[ext_resource type="Script" uid="uid://d2vq6lu0yrw03" path="res://world/base/scenes/pickup_spot.gd" id="2_kxei5"]
+[ext_resource type="AudioStream" uid="uid://10tulx3r3161" path="res://world/sounds/woodhitrandom.tres" id="3_krurk"]
+
+[sub_resource type="ConvexPolygonShape3D" id="ConvexPolygonShape3D_gju13"]
+points = PackedVector3Array(-0.089499995, 0.16683382, -0.12971975, 0.12677433, 0.09251843, 0.12791857, 0.12771429, 0, 0.12890476, -0.12906666, 0, 0.12890476, 0.12771429, 0, -0.12784654, -0.12906666, 0, -0.12784654, -0.120193094, 0.1328, 0.119797856, 0.09213061, 0.17053968, -0.105064414, 0.118840724, 0.1328, 0.119797856, 0.12626132, 0.10915527, -0.12646535, 0.08939626, 0.1596118, -0.1398882, -0.12791975, 0.09250491, -0.1267563, -0.09348299, 0.17053968, -0.105064414, -0.12791975, 0.09250491, 0.12770145, -0.089499995, 0.15856625, -0.13802938, -0.120193094, 0.1328, -0.119213775, 0.118840724, 0.1328, -0.119213775, -0.08870332, 0.11284338, -0.13684338, 0.08907856, 0.1677, -0.13101852, 0.12646191, 0.10919472, 0.12341251, 0.087350935, 0.11284338, -0.13684338, -0.12343876, 0.10915527, -0.12646535)
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_o6l3f"]
+height = 1.4816895
+radius = 1.0
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_4433p"]
+transparency = 1
+cull_mode = 2
+albedo_color = Color(0.95680994, 0.8987318, 0, 0.19607843)
+
+[sub_resource type="TorusMesh" id="TorusMesh_l5g3f"]
+material = SubResource("StandardMaterial3D_4433p")
+inner_radius = 0.96
+
+[node name="chest" unique_id=109122557 groups=["Point_to"] instance=ExtResource("1_gju13")]
+
+[node name="lid" parent="chest" parent_id_path=PackedInt32Array(747965882) index="0" unique_id=1381215557]
+transform = Transform3D(1, 0, 0, 0, 1, 1.7439344e-16, 0, -1.7439344e-16, 1, 2.8876456e-15, 0.13280399, -0.1243875)
+
+[node name="AnimationPlayer" parent="." index="1" unique_id=1452480630]
+unique_name_in_owner = true
+
+[node name="chestcollisionbody" type="StaticBody3D" parent="." index="2" unique_id=498627452]
+
+[node name="chestcollision" type="CollisionShape3D" parent="chestcollisionbody" index="0" unique_id=1341773186]
+shape = SubResource("ConvexPolygonShape3D_gju13")
+
+[node name="SpotLight3D" type="SpotLight3D" parent="." index="3" unique_id=1970038152]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 1.8335927, 0)
+shadow_enabled = true
+spot_range = 4096.0
+spot_angle = 30.0
+
+[node name="PickupSpot" type="Area3D" parent="." index="4" unique_id=1203632320]
+collision_layer = 8
+collision_mask = 2
+script = ExtResource("2_kxei5")
+pickup_wait_duration = 5.0
+
+[node name="PickupArea" type="CollisionShape3D" parent="PickupSpot" index="0" unique_id=2127356124]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6485596, 0)
+shape = SubResource("CylinderShape3D_o6l3f")
+
+[node name="PickupTimer" type="Timer" parent="PickupSpot" index="1" unique_id=597320678]
+unique_name_in_owner = true
+wait_time = 5.0
+
+[node name="ActivationVisual" type="MeshInstance3D" parent="PickupSpot" index="2" unique_id=1696620355]
+unique_name_in_owner = true
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.03978288, 0)
+mesh = SubResource("TorusMesh_l5g3f")
+
+[node name="SFXPlayer" type="AudioStreamPlayer3D" parent="PickupSpot" index="3" unique_id=1625045805]
+unique_name_in_owner = true
+stream = ExtResource("3_krurk")
+bus = &"GatheringSFX"
+
+[connection signal="body_entered" from="PickupSpot" to="PickupSpot" method="_on_body_entered"]
+[connection signal="body_exited" from="PickupSpot" to="PickupSpot" method="_on_body_exited"]
+[connection signal="timeout" from="PickupSpot/PickupTimer" to="PickupSpot" method="_on_pickup_timer_timeout"]

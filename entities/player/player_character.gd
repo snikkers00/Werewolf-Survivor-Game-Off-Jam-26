@@ -1,5 +1,6 @@
 extends CharacterBody3D
 
+#onready variables for UI and sprites
 @onready var health: Health = $Health
 @onready var human_sprite : AnimatedSprite3D = %HumanSprite
 @onready var ww_sprite : AnimatedSprite3D = %WWSprite
@@ -8,26 +9,26 @@ extends CharacterBody3D
 @onready var health_bar : ProgressBar = %PlayerHealthBar
 @onready var health_label : Label = %HealthLabel
 @onready var lives_label : Label = %LivesLabel
-
 @onready var end_screen : Panel = %EndPanel
 @onready var upgrade_screen : Control = %UpgradeUI
+@onready var chest_arrow : Node3D = %ChestArrow
 
+#exports for player stats and movement
+@export var exp_to_level1 : int
+@export var lives_remaining : int = 3
+@export var speed : float
+@onready var introlabel : Label3D = %IntroLabel
+
+#local variables for player state and progression
+var human_base_modulate: Color
+var ww_base_modulate: Color
+var damage_tween: Tween
 var starting_position : Vector3
 var exp_rate : float = 1.0
 var level : int = 1 
 var current_exp : int
 var exp_to_next_level : int
-@export var exp_to_level1 : int
-
-@export var lives_remaining : int = 3
-
-@export var speed : float
-
-@onready var introlabel : Label3D = %IntroLabel
-
-var human_base_modulate: Color
-var ww_base_modulate: Color
-var damage_tween: Tween
+var is_night: bool
 
 func _ready():
 	starting_position = global_position
@@ -35,6 +36,7 @@ func _ready():
 	health_bar.max_value = health.max_health
 	human_base_modulate = human_sprite.modulate
 	ww_base_modulate = ww_sprite.modulate
+	chest_arrow.visible = false
 	update_exp_ui()
 	update_health_ui()
 	human_sprite.play("idle")
@@ -78,10 +80,12 @@ func _physics_process(delta):
 	else:
 		human_sprite.play("idle")
 
-
 	move_and_slide()
 	global_position.x = clampf(global_position.x, -40.0, 40.0)
 	global_position.z = clampf(global_position.z, -40.0, 40.0)
+
+	update_chest_arrow()
+
 
 
 
@@ -109,6 +113,7 @@ func _on_death():
 		end_screen.on_game_win(false)
 
 func shapeshift(is_night):
+	self.is_night = is_night
 	if is_night == true:
 		ww_sprite.visible = true
 		human_sprite.visible = false
@@ -216,3 +221,30 @@ func introlabelfade():
 func gamefailstate():
 	lives_remaining = 0
 	_on_death()
+
+func update_chest_arrow() -> void:
+	if not is_night:
+		chest_arrow.visible = false
+		return
+
+	var closest_chest: Node3D = null
+	var shortest_dist := INF
+	for node in get_tree().get_nodes_in_group("Point_to"):
+		if node is Node3D:
+			var dist := global_position.distance_squared_to(node.global_position)
+			if dist < shortest_dist:
+				shortest_dist = dist
+				closest_chest = node
+
+	if closest_chest == null:
+		chest_arrow.visible = false
+		return
+
+	chest_arrow.visible = true
+	var target_pos := Vector3(
+		closest_chest.global_position.x,
+		chest_arrow.global_position.y,
+		closest_chest.global_position.z
+	)
+	if not target_pos.is_equal_approx(chest_arrow.global_position):
+		chest_arrow.look_at(target_pos, Vector3.UP, true)

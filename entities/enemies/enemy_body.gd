@@ -72,6 +72,7 @@ func die():
 
 func _on_enemy_hurtbox_area_entered(area):
 	health_comp.damage(area.damage)
+	enemy_hurt_player.play()
 	if not is_queued_for_deletion():
 		flash_damage()
 	#health_bar.value -= area.damage

@@ -18,6 +18,7 @@
 [ext_resource type="Texture2D" uid="uid://gy7u8xxmx6jh" path="res://entities/sprites/adventurer-run-05.png" id="7_1ivdl"]
 [ext_resource type="Texture2D" uid="uid://w3x1deecsmj6" path="res://entities/player/attacks/claw-slashes.svg" id="7_da08j"]
 [ext_resource type="Texture2D" uid="uid://cyktg2aiobtnk" path="res://entities/player/attacks/carnivore-mouth.svg" id="8_taaaw"]
+[ext_resource type="Texture2D" uid="uid://oaxycxj3ekib" path="res://ui/assets/arrow_right.png" id="19_1ivdl"]
 
 [sub_resource type="CapsuleShape3D" id="CapsuleShape3D_o6l3f"]
 radius = 0.08544922
@@ -27,6 +28,8 @@ height = 0.26342773
 render_priority = 0
 shader = ExtResource("2_ysq06")
 shader_parameter/y_billboard = true
+shader_parameter/modulate = Color(1, 1, 1, 1)
+shader_parameter/unshaded = 0.0
 
 [sub_resource type="SpriteFrames" id="SpriteFrames_taaaw"]
 animations = [{
@@ -239,5 +242,13 @@ unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.18078136, 0)
 stream = SubResource("AudioStreamPolyphonic_uk7ad")
 bus = &"SFX"
+
+[node name="ChestArrow" type="Node3D" parent="." unique_id=539389017]
+unique_name_in_owner = true
+
+[node name="Arrow" type="Sprite3D" parent="ChestArrow" unique_id=1551652311]
+transform = Transform3D(-1.3113417e-08, 0.3, 1.3113417e-08, 0, -1.3113417e-08, 0.3, 0.3, 1.3113417e-08, 5.7320567e-16, 0, 0.103167, 0.4408752)
+modulate = Color(1, 1, 1, 0.75000006)
+texture = ExtResource("19_1ivdl")
 
 [connection signal="area_entered" from="HurtBox" to="." method="_on_hurt_box_area_entered"]

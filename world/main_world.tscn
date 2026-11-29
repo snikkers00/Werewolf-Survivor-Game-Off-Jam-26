@@ -49,6 +49,8 @@
 [ext_resource type="Script" uid="uid://wpihsecoqa13" path="res://ui/pause_menu.gd" id="46_pause"]
 [ext_resource type="Script" uid="uid://c88vxfpvibmc5" path="res://world/perimeter_fog.gd" id="47_pfog"]
 [ext_resource type="Shader" uid="uid://c8ee8t63yd1xh" path="res://world/perimeter_fog.gdshader" id="48_pfog_sh"]
+[ext_resource type="Script" uid="uid://b5epy1gifgh4f" path="res://entities/interactable/chest_spawner.gd" id="49_chspw"]
+[ext_resource type="PackedScene" uid="uid://ck0rqtogp3b6o" path="res://world/base/scenes/chest.tscn" id="50_chest"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1wpd2"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -101,10 +103,10 @@ size = Vector2(140, 140)
 
 [sub_resource type="WorldBoundaryShape3D" id="WorldBoundaryShape3D_uk7ad"]
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_jqoxc"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_ehwp3"]
 resource_local_to_scene = true
 
-[sub_resource type="CylinderShape3D" id="CylinderShape3D_sb31h"]
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_fhqb0"]
 resource_local_to_scene = true
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xfsdc"]
@@ -177,7 +179,7 @@ camera_attributes = SubResource("CameraAttributesPractical_4pufg")
 compositor = SubResource("Compositor_5aanf")
 
 [node name="Marker3D" type="Marker3D" parent="WorldHandler/WorldEnvironment" unique_id=1903453653]
-transform = Transform3D(0.9995869, 0.0287399, 0, -0.0287399, 0.9995869, 0, 0, 0, 1, 0, 0, 0)
+transform = Transform3D(0.17364715, -0.98480785, 0, 0.98480785, 0.17364715, 0, 0, 0, 1, 0, 0, 0)
 rotation_edit_mode = 1
 top_level = true
 
@@ -234,7 +236,7 @@ upgrade_cost_wood = 0
 upgrade_cost_stone = 3
 
 [node name="InteractionCollision" parent="HomeBase/Crafting/InteractionArea" parent_id_path=PackedInt32Array(1764510604, 23553612) index="0" unique_id=785179818]
-shape = SubResource("CylinderShape3D_jqoxc")
+shape = SubResource("CylinderShape3D_ehwp3")
 
 [node name="Base" parent="HomeBase" unique_id=311782980 instance=ExtResource("3_tlxoi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.411, 0.01, -1.583)
@@ -243,7 +245,7 @@ base_exp_tick_rate = 1.0
 structure_model_scene = ExtResource("5_q1dqp")
 
 [node name="InteractionCollision" parent="HomeBase/Base/InteractionArea" parent_id_path=PackedInt32Array(311782980, 23553612) index="0" unique_id=785179818]
-shape = SubResource("CylinderShape3D_sb31h")
+shape = SubResource("CylinderShape3D_fhqb0")
 
 [node name="HealingStation" parent="HomeBase" unique_id=2064620942 instance=ExtResource("3_tlxoi")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.01, 1.222)
@@ -311,6 +313,10 @@ wait_time = 0.75
 [node name="BossSpawnMarker" type="Marker3D" parent="Entities/EnemySpawner" unique_id=711483073]
 unique_name_in_owner = true
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.04113853, 0.032844186, -6.953488)
+
+[node name="ChestSpawner" type="Node3D" parent="Entities" unique_id=1442707550]
+script = ExtResource("49_chspw")
+chest_scene = ExtResource("50_chest")
 
 [node name="Environment" type="Node3D" parent="." unique_id=746039394]
 

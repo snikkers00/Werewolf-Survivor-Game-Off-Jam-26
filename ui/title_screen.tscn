@@ -8,6 +8,12 @@
 [ext_resource type="StyleBox" uid="uid://bmtlikpa74git" path="res://ui/upgradebox_hover.tres" id="5_sfunj"]
 [ext_resource type="PackedScene" uid="uid://bc0a312608lo6" path="res://ui/settings_panel.tscn" id="6_settings"]
 
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_wa5rm"]
+resource_local_to_scene = true
+
+[sub_resource type="CylinderShape3D" id="CylinderShape3D_sfunj"]
+resource_local_to_scene = true
+
 [node name="TitleScreen" type="Control" unique_id=1022358655]
 layout_mode = 3
 anchors_preset = 15
@@ -19,6 +25,15 @@ script = ExtResource("1_7xhpk")
 
 [node name="MainWorld" parent="." unique_id=514236664 instance=ExtResource("2_6qcwj")]
 unique_name_in_owner = true
+
+[node name="InteractionCollision" parent="MainWorld/HomeBase/Crafting/InteractionArea" parent_id_path=PackedInt32Array(514236664, 1764510604, 23553612) index="0" unique_id=785179818]
+shape = SubResource("CylinderShape3D_wa5rm")
+
+[node name="InteractionCollision" parent="MainWorld/HomeBase/Base/InteractionArea" parent_id_path=PackedInt32Array(514236664, 311782980, 23553612) index="0" unique_id=785179818]
+shape = SubResource("CylinderShape3D_sfunj")
+
+[node name="UIControl" parent="MainWorld/UILayer" parent_id_path=PackedInt32Array(514236664, 1752003936) index="0" unique_id=1825368193]
+visible = false
 
 [node name="Camera3D" type="Camera3D" parent="." unique_id=1520432643]
 transform = Transform3D(1, 0, 0, 0, 0.9659258, 0.25881904, 0, -0.25881904, 0.9659258, 0, 0.7172808, 1.4795053)
@@ -94,3 +109,8 @@ unique_name_in_owner = true
 [connection signal="pressed" from="HBoxContainer/StartButton" to="." method="_on_start_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/OptionsButton" to="." method="_on_options_button_pressed"]
 [connection signal="pressed" from="HBoxContainer/CloseGameButton" to="." method="_on_close_game_button_pressed"]
+
+[editable path="MainWorld"]
+[editable path="MainWorld/HomeBase/Crafting"]
+[editable path="MainWorld/HomeBase/Base"]
+[editable path="MainWorld/Entities/PlayerCharacter"]
