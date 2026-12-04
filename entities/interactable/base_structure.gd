@@ -4,7 +4,7 @@ extends UpgradableStructure
 
 func successful_upgrade() -> void:
 	super.successful_upgrade()
-	base_exp_tick_rate *= 1.5
+	base_exp_tick_rate *= 1.1
 	print("tick rate increased to " + str(base_exp_tick_rate))
 
 

@@ -11,6 +11,9 @@ var visual_base_scale: Vector3
 @onready var gathering_timer: Timer = %GatheringTimer
 @onready var sfx_player : AudioStreamPlayer3D = %SFXPlayer
 
+@export var stone_hit_sfx: AudioStream
+@export var wood_hit_sfx: AudioStream
+
 var loaded_sfx_stream : AudioStreamRandomizer
 
 
@@ -18,10 +21,10 @@ func _ready() -> void:
 	EventsBus.phase_changed.connect(pause_gathering)
 	if visual != null:
 		visual_base_scale = visual.scale
-	if gather_type == Resources.ResourceType.STONE:
-		sfx_player.stream = load("res://world/sounds/stonehitrandom.tres")
-	if gather_type == Resources.ResourceType.WOOD:
-		sfx_player.stream = load("res://world/sounds/woodhitrandom.tres")
+	if gather_type == Resources.ResourceType.STONE and stone_hit_sfx:
+		sfx_player.stream = stone_hit_sfx
+	elif gather_type == Resources.ResourceType.WOOD and wood_hit_sfx:
+		sfx_player.stream = wood_hit_sfx
 
 
 func _on_gathering_timer_timeout() -> void:

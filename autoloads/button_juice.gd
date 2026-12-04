@@ -33,9 +33,10 @@ func _tween(btn: BaseButton, target: Vector2, duration: float) -> void:
 	if btn.disabled or not btn.is_inside_tree():
 		return
 	btn.pivot_offset = btn.size * 0.5
-	var prev: Tween = btn.get_meta(&"_juice_tween", null)
-	if is_instance_valid(prev):
-		prev.kill()
+	if btn.has_meta(&"_juice_tween"):
+		var prev: Tween = btn.get_meta(&"_juice_tween")
+		if is_instance_valid(prev):
+			prev.kill()
 	var tw := btn.create_tween()
 	tw.set_pause_mode(Tween.TWEEN_PAUSE_PROCESS)
 	tw.set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
@@ -44,7 +45,8 @@ func _tween(btn: BaseButton, target: Vector2, duration: float) -> void:
 
 
 func _reset(btn: BaseButton) -> void:
-	var prev: Tween = btn.get_meta(&"_juice_tween", null)
-	if is_instance_valid(prev):
-		prev.kill()
+	if btn.has_meta(&"_juice_tween"):
+		var prev: Tween = btn.get_meta(&"_juice_tween")
+		if is_instance_valid(prev):
+			prev.kill()
 	btn.scale = NORMAL_SCALE

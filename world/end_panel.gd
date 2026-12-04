@@ -13,7 +13,7 @@ func _on_game_win(win: bool):
 		endlabel.text = "You Win!"
 	else:
 		endlabel.text = "Game Over"
-	stats_label.text = "Days Lasted: " + str(RunStats.days_lasted) + "\n" + "Resources Gathered: " + str(RunStats.resources_gathered) + "\n" + "Knowledge Gained: " + str(RunStats.total_exp_gained) + "\n" + "Enemies Killed: " + str(RunStats.enemies_killed)
+	stats_label.text = "Days Lasted: " + str(RunStats.days_lasted) + "\n" + "Resources Gathered: " + str(RunStats.resources_gathered) + "\n" + "Knowledge Gained: " + str(roundi(RunStats.total_exp_gained)) + "\n" + "Enemies Killed: " + str(RunStats.enemies_killed)
 	visible = true
 
 

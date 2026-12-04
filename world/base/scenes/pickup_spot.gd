@@ -38,7 +38,7 @@ func _on_body_exited(body: Node3D) -> void:
 		pickup_timer.paused = true
 		player_picking_up = null
 
-func become_invalid() -> void:
+func become_invalid(_is_night: bool = false) -> void:
 	parent_node.remove_from_group("Point_to")
 	pickup_timer.stop()
 	monitoring = false
@@ -49,6 +49,7 @@ func become_invalid() -> void:
 
 func _on_pickup_timer_timeout() -> void:
 	if player_picking_up != null:
+		AudioManager.play_sound("chest_collect")
 		_apply_open_progress(1.0)
 		player_picking_up.gain_exp(exp_value)
 		become_invalid()

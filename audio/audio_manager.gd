@@ -20,7 +20,6 @@ const VOLUME_BUSES := ["Master", "BGM", "SFX"]
 
 @onready var sfx_player : AudioStreamPlayer = %UISFX
 
-var stored_playback : AudioStreamPlaybackPolyphonic
 var volumes : Dictionary = {"Master": 1.0, "BGM": 1.0, "SFX": 1.0}
 var fullscreen : bool = false
 var _base_bus_db : Dictionary = {}
@@ -32,14 +31,19 @@ func _ready() -> void:
 		if idx != -1:
 			_base_bus_db[bus_name] = AudioServer.get_bus_volume_db(idx)
 	load_settings()
-	sfx_player.play()
-	stored_playback = sfx_player.get_stream_playback()
 
 
 func play_sound(sound_name: String) -> void:
 	var stream: AudioStream = ui_sounds.get(sound_name)
-	if stream and stored_playback:
-		stored_playback.play_stream(stream)
+	if stream == null:
+		return
+	var player := AudioStreamPlayer.new()
+	player.stream = stream
+	player.bus = sfx_player.bus
+	player.process_mode = Node.PROCESS_MODE_ALWAYS
+	add_child(player)
+	player.finished.connect(player.queue_free)
+	player.play()
 
 
 func set_volume(bus_name: String, value: float, save: bool = true) -> void:

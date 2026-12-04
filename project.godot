@@ -13,24 +13,24 @@ config_version=5
 config/name="Werewolf Survivor"
 config/description="Gather and research during the day, defend yourself by night."
 config/version="0.1.7"
-run/main_scene="uid://berdtmyw5rs1o"
+run/main_scene="res://ui/title_screen.tscn"
 run/disable_stdout=true
 config/features=PackedStringArray("4.7", "GL Compatibility")
-config/icon="uid://5tqsy157qkgh"
-config/windows_native_icon="uid://5tqsy157qkgh"
+config/icon="res://entities/sprites/Walk-export.png"
+config/windows_native_icon="res://entities/sprites/Walk-export.png"
 run/disable_stdout.release=true
 
 [audio]
 
-buses/default_bus_layout="uid://6f3fksvuchj5"
+buses/default_bus_layout="res://world/sounds/default_bus_layout.tres"
 
 [autoload]
 
-RunState="*uid://dtddkg081xa1a"
-EventsBus="*uid://bq7mrlsy3sbl7"
-Resources="*uid://bplfkhpnhx0mx"
-RunStats="*uid://cly0rh6dt8xud"
-AudioManager="*uid://boi3b26dymcxd"
+RunState="*res://autoloads/run_state.gd"
+EventsBus="*res://autoloads/EventsBus.gd"
+Resources="*res://world/base/resources.gd"
+RunStats="*res://autoloads/RunStats.gd"
+AudioManager="*res://audio/audio_manager.tscn"
 ButtonJuice="*res://autoloads/button_juice.gd"
 
 [display]

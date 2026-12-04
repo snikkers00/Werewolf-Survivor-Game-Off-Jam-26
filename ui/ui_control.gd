@@ -11,6 +11,7 @@ func _ready():
 	day_night_label.text = "Day"
 	Resources.wood_label = %WoodLabel
 	Resources.stone_label = %StoneLabel
+	Resources.update_resource_ui()
 	world_progress.max_value = int(world_timer.wait_time)
 	EventsBus.phase_changed.connect(_on_phase_changed)
 	

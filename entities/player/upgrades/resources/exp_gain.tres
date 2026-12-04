@@ -7,7 +7,8 @@
 script = ExtResource("1_k4bsp")
 name = "Faster Learning"
 description = "Gain more Knowledge"
-stat_modified = 5
-stat_modifier = 1.05
+stat_modifiers = Dictionary[int, float]({
+5: 1.05
+})
 icon = ExtResource("1_rvthb")
 metadata/_custom_type_script = "uid://diqhnlttuvp4x"

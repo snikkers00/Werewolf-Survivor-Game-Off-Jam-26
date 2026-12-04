@@ -9,6 +9,7 @@ extends CharacterBody3D
 @onready var health_comp = $Health
 
 @export var is_boss: bool = false
+@export_range(0.0, 1.0, 0.05) var knockback_resistance: float = 0.0
 @onready var enemy_hurt_player : AudioStreamPlayer3D = %EnemyHurtSFX
 
 var player: Node3D
@@ -77,7 +78,7 @@ func _on_enemy_hurtbox_area_entered(area):
 		flash_damage()
 	#health_bar.value -= area.damage
 	var player_postion: Vector3 = player.global_position
-	knockback_velocity = (global_position.direction_to(player_postion) * -1) * 8
+	knockback_velocity = (global_position.direction_to(player_postion) * -1) * 8 * clampf(1.0 - knockback_resistance, 0.0, 1.0)
 	knockback_velocity.y = 0
 
 func flash_damage():

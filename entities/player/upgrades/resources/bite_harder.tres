@@ -1,0 +1,16 @@
+[gd_resource type="Resource" script_class="Upgrade" format=3 uid="uid://lcm074nt4fiu"]
+
+[ext_resource type="Texture2D" uid="uid://cyktg2aiobtnk" path="res://entities/player/attacks/carnivore-mouth.svg" id="1_2ra01"]
+[ext_resource type="Script" uid="uid://diqhnlttuvp4x" path="res://entities/player/upgrades/upgrade.gd" id="2_6n31b"]
+
+[resource]
+script = ExtResource("2_6n31b")
+name = "Harder Bite"
+description = "Increase Bite Damage (but reduce Attack Speed)"
+stat_modifiers = Dictionary[int, float]({
+1: 1.0,
+2: 1.2
+})
+icon = ExtResource("1_2ra01")
+attack_type = 2
+metadata/_custom_type_script = "uid://diqhnlttuvp4x"

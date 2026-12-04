@@ -16,6 +16,7 @@ enum structure_cost_type {
 
 @export var upgrade_cost_wood: int
 @export var upgrade_cost_stone: int
+@export var cost_scaling: float = 1.5
 
 var structure_model: Node3D = null
 @onready var structure_interact_label: Label3D = %StructureLabel3D
@@ -74,6 +75,10 @@ func _on_interaction_area_body_exited(body: Node3D) -> void:
 func successful_upgrade() -> void:
 	AudioManager.play_sound("spend_resource")
 	current_level += 1
+	if cost_type != structure_cost_type.STONE:
+		upgrade_cost_wood = ceili(upgrade_cost_wood * cost_scaling)
+	if cost_type != structure_cost_type.WOOD:
+		upgrade_cost_stone = ceili(upgrade_cost_stone * cost_scaling)
 	if current_level == 1 and structure_model:
 		structure_model.visible = true
 		print("Structure model visible")

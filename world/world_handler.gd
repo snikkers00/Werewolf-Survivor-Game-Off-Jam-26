@@ -38,6 +38,9 @@ func _process(delta: float) -> void:
 	
 
 func _on_timer_timeout():
+	if RunStats.days_lasted > 6:
+		EventsBus.game_fail.emit()
+		return
 	is_night = not is_night
 	EventsBus.phase_changed.emit(is_night)
 	if is_night == true:

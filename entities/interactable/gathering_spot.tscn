@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://dc2p4s1l5hke8" path="res://entities/interactable/gathering_spot.gd" id="1_vm6r0"]
 [ext_resource type="AudioStream" uid="uid://10tulx3r3161" path="res://world/sounds/woodhitrandom.tres" id="2_bpas6"]
+[ext_resource type="AudioStream" uid="uid://dcfu6rlpim6d" path="res://world/sounds/stonehitrandom.tres" id="3_stone"]
 
 [sub_resource type="CylinderShape3D" id="CylinderShape3D_o6l3f"]
 height = 1.4816895
@@ -21,6 +22,8 @@ height = 1.025
 collision_layer = 8
 collision_mask = 2
 script = ExtResource("1_vm6r0")
+stone_hit_sfx = ExtResource("3_stone")
+wood_hit_sfx = ExtResource("2_bpas6")
 
 [node name="GatheringArea" type="CollisionShape3D" parent="." unique_id=2127356124]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6485596, 0)

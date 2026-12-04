@@ -7,7 +7,9 @@
 script = ExtResource("1_j338p")
 name = "Harder Claws"
 description = "Increase Claw Damage"
-stat_modified = 1
-stat_modifier = 1.0
+stat_modifiers = Dictionary[int, float]({
+1: 1.0
+})
 icon = ExtResource("1_hbemo")
+attack_type = 1
 metadata/_custom_type_script = "uid://diqhnlttuvp4x"

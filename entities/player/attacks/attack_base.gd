@@ -53,7 +53,10 @@ func disable_attack():
 	
 
 func apply_attack_upgrade(upgrade : Upgrade):
-	if upgrade.stat_modified == Upgrade.StatModified.DAMAGE:
-		attack_area.damage += int(upgrade.stat_modifier)
-	if upgrade.stat_modified == Upgrade.StatModified.ATTACK_SPEED:
-		attack_timer.wait_time *= upgrade.stat_modifier
+	for stat in upgrade.stat_modifiers:
+		var modifier : float = upgrade.stat_modifiers[stat]
+		match stat:
+			Upgrade.StatModified.DAMAGE:
+				attack_area.damage += int(modifier)
+			Upgrade.StatModified.ATTACK_SPEED:
+				attack_timer.wait_time *= modifier

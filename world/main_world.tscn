@@ -129,24 +129,20 @@ border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
 [sub_resource type="LabelSettings" id="LabelSettings_o6l3f"]
 font_size = 30
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fhqb0"]
+texture = ExtResource("26_toecx")
+modulate_color = Color(0, 0.60960835, 0.60960835, 1)
+
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o6l3f"]
 texture = ExtResource("26_toecx")
 modulate_color = Color(0, 1, 1, 1)
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_toecx"]
-bg_color = Color(1, 1, 1, 0.2)
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ehwp3"]
+texture = ExtResource("26_toecx")
+modulate_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_il0i8"]
 texture = ExtResource("26_toecx")
-
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_il0i8"]
-bg_color = Color(1, 1, 1, 0.2)
-border_width_top = 2
-border_width_bottom = 2
-border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
 
 [sub_resource type="FontVariation" id="FontVariation_toecx"]
 base_font = ExtResource("12_1uymw")
@@ -282,6 +278,7 @@ texture = ExtResource("14_sb31h")
 
 [node name="PlayerCharacter" parent="Entities" unique_id=1825023238 instance=ExtResource("1_6i3v4")]
 transform = Transform3D(1.2, 0, 0, 0, 1.2, 0, 0, 0, 1.2, 0, 0, 0)
+exp_to_level1 = 10
 speed = 2.2
 
 [node name="Health" parent="Entities/PlayerCharacter" index="5" unique_id=893059753]
@@ -290,9 +287,6 @@ health = 25
 
 [node name="Slash" parent="Entities/PlayerCharacter/AttackManager" parent_id_path=PackedInt32Array(1825023238, 405674200) index="0" unique_id=1363159713]
 attack_name = ""
-
-[node name="PlayerSFX" parent="Entities/PlayerCharacter" index="7" unique_id=880093235]
-bus = &"Master"
 
 [node name="IntroLabel" type="Label3D" parent="Entities/PlayerCharacter" unique_id=1686863322]
 unique_name_in_owner = true
@@ -12743,8 +12737,8 @@ grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
 theme = ExtResource("21_83ifp")
-theme_override_styles/background = SubResource("StyleBoxTexture_o6l3f")
-theme_override_styles/fill = SubResource("StyleBoxFlat_toecx")
+theme_override_styles/background = SubResource("StyleBoxTexture_fhqb0")
+theme_override_styles/fill = SubResource("StyleBoxTexture_o6l3f")
 max_value = 15.0
 step = 1.0
 rounded = true
@@ -12786,8 +12780,8 @@ offset_top = 581.0
 offset_right = 625.0
 offset_bottom = 608.0
 theme = ExtResource("21_83ifp")
-theme_override_styles/background = SubResource("StyleBoxTexture_il0i8")
-theme_override_styles/fill = SubResource("StyleBoxFlat_il0i8")
+theme_override_styles/background = SubResource("StyleBoxTexture_ehwp3")
+theme_override_styles/fill = SubResource("StyleBoxTexture_il0i8")
 max_value = 50.0
 step = 1.0
 rounded = true
@@ -12871,11 +12865,10 @@ horizontal_alignment = 1
 
 [node name="PanelContainer" type="NinePatchRect" parent="UILayer" unique_id=985221576]
 custom_minimum_size = Vector2(160, 55)
-custom_maximum_size = Vector2(160, 55)
 offset_left = 50.0
 offset_top = 29.0
-offset_right = 247.0
-offset_bottom = 93.0
+offset_right = 279.0
+offset_bottom = 84.0
 theme = ExtResource("21_83ifp")
 texture = ExtResource("25_ob7fg")
 region_rect = Rect2(0, 0, 32, 32)
@@ -12900,7 +12893,6 @@ offset_bottom = 22.5
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("21_83ifp")
-metadata/_edit_use_anchors_ = true
 
 [node name="TextureRect" type="TextureRect" parent="UILayer/PanelContainer/ResourceBox" unique_id=1795673319]
 layout_mode = 2
@@ -12925,6 +12917,18 @@ unique_name_in_owner = true
 layout_mode = 2
 theme = ExtResource("21_83ifp")
 text = ": 0"
+
+[node name="DeathFlash" type="ColorRect" parent="UILayer" unique_id=1947382615]
+unique_name_in_owner = true
+visible = false
+modulate = Color(1, 1, 1, 0)
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.05, 0.05, 0.65)
 
 [node name="LevelUpLayer" type="CanvasLayer" parent="." unique_id=955211817]
 layer = 25
@@ -13220,9 +13224,9 @@ anchor_left = 0.5
 anchor_top = 0.5
 anchor_right = 0.5
 anchor_bottom = 0.5
-offset_left = -100.0
+offset_left = -307.0
 offset_top = -150.0
-offset_right = 100.0
+offset_right = 307.0
 offset_bottom = 150.0
 grow_horizontal = 2
 grow_vertical = 2
@@ -13241,6 +13245,7 @@ script = ExtResource("46_pause")
 
 [node name="PanelPanel" type="Panel" parent="PauseMenu" unique_id=774016345]
 unique_name_in_owner = true
+visible = false
 anchors_preset = 8
 anchor_left = 0.5
 anchor_top = 0.5
