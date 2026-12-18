@@ -22,10 +22,10 @@ inner_radius = 0.96
 
 [node name="chest" unique_id=109122557 groups=["Point_to"] instance=ExtResource("1_gju13")]
 
-[node name="lid" parent="chest" parent_id_path=PackedInt32Array(747965882) index="0" unique_id=1381215557]
+[node name="lid" parent="chest" parent_id_path=PackedInt32Array(997203022) index="0" unique_id=638115675]
 transform = Transform3D(1, 0, 0, 0, 1, 1.7439344e-16, 0, -1.7439344e-16, 1, 2.8876456e-15, 0.13280399, -0.1243875)
 
-[node name="AnimationPlayer" parent="." index="1" unique_id=1452480630]
+[node name="AnimationPlayer" parent="." index="1" unique_id=2140133720]
 unique_name_in_owner = true
 
 [node name="chestcollisionbody" type="StaticBody3D" parent="." index="2" unique_id=498627452]

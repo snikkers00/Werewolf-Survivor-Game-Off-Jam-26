@@ -51,6 +51,7 @@
 [ext_resource type="Shader" uid="uid://c8ee8t63yd1xh" path="res://world/perimeter_fog.gdshader" id="48_pfog_sh"]
 [ext_resource type="Script" uid="uid://b5epy1gifgh4f" path="res://entities/interactable/chest_spawner.gd" id="49_chspw"]
 [ext_resource type="PackedScene" uid="uid://ck0rqtogp3b6o" path="res://world/base/scenes/chest.tscn" id="50_chest"]
+[ext_resource type="PackedScene" path="res://ui/crafting_ui.tscn" id="51_crafting_ui"]
 
 [sub_resource type="ProceduralSkyMaterial" id="ProceduralSkyMaterial_1wpd2"]
 sky_top_color = Color(0, 0, 0, 1)
@@ -143,6 +144,10 @@ modulate_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_il0i8"]
 texture = ExtResource("26_toecx")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fhqb0"]
+bg_color = Color(0, 0, 0, 0.25)
+corner_detail = 20
 
 [sub_resource type="FontVariation" id="FontVariation_toecx"]
 base_font = ExtResource("12_1uymw")
@@ -12666,6 +12671,8 @@ metadata/asset_placer_res_id = "uid://d00rtok3dyk8d"
 transform = Transform3D(-0.85814786, 0, 0.5134026, 0, 1, 0, -0.5134026, 0, -0.85814786, 50, 0, 8)
 metadata/asset_placer_res_id = "uid://d00rtok3dyk8d"
 
+[node name="CraftingUI" parent="." unique_id=414856162 instance=ExtResource("51_crafting_ui")]
+
 [node name="UILayer" type="CanvasLayer" parent="." unique_id=1752003936]
 layer = 10
 
@@ -12953,6 +12960,22 @@ theme = ExtResource("21_83ifp")
 script = ExtResource("6_2ccdf")
 all_upgrades = Array[ExtResource("7_njfbw")]([ExtResource("8_xguvr"), ExtResource("9_o0hhk"), ExtResource("10_2bho7"), ExtResource("11_ootrp"), ExtResource("12_ootrp"), ExtResource("13_yae5m")])
 
+[node name="Panel" type="Panel" parent="LevelUpLayer/UpgradeUI" unique_id=129382637]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fhqb0")
+
 [node name="Upgrades" type="HBoxContainer" parent="LevelUpLayer/UpgradeUI" unique_id=659958748]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(600, 200)
@@ -12964,11 +12987,12 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 theme = ExtResource("21_83ifp")
+alignment = 1
 
 [node name="UpgradeButton1" type="Button" parent="LevelUpLayer/UpgradeUI/Upgrades" unique_id=348569688]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
-custom_maximum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(180, 200)
 layout_mode = 2
 theme = ExtResource("21_83ifp")
 theme_override_styles/normal = ExtResource("36_k3yes")
@@ -12978,9 +13002,18 @@ theme_override_styles/hover = ExtResource("38_w4es6")
 [node name="MarginContainer" type="MarginContainer" parent="LevelUpLayer/UpgradeUI/Upgrades/UpgradeButton1" unique_id=237324426]
 custom_minimum_size = Vector2(200, 200)
 custom_maximum_size = Vector2(200, 200)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 200.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("21_83ifp")
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
@@ -13022,7 +13055,7 @@ vertical_alignment = 2
 [node name="UpgradeButton2" type="Button" parent="LevelUpLayer/UpgradeUI/Upgrades" unique_id=67209969]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
-custom_maximum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(180, 200)
 layout_mode = 2
 theme = ExtResource("21_83ifp")
 theme_override_styles/normal = ExtResource("36_k3yes")
@@ -13032,9 +13065,20 @@ theme_override_styles/hover = ExtResource("38_w4es6")
 [node name="MarginContainer" type="MarginContainer" parent="LevelUpLayer/UpgradeUI/Upgrades/UpgradeButton2" unique_id=1129158769]
 custom_minimum_size = Vector2(200, 200)
 custom_maximum_size = Vector2(200, 200)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 200.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
 theme = ExtResource("21_83ifp")
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
@@ -13076,7 +13120,7 @@ vertical_alignment = 2
 [node name="UpgradeButton3" type="Button" parent="LevelUpLayer/UpgradeUI/Upgrades" unique_id=1217316261]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(200, 0)
-custom_maximum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(180, 200)
 layout_mode = 2
 theme = ExtResource("21_83ifp")
 theme_override_styles/normal = ExtResource("36_k3yes")
@@ -13086,9 +13130,18 @@ theme_override_styles/hover = ExtResource("38_w4es6")
 [node name="MarginContainer" type="MarginContainer" parent="LevelUpLayer/UpgradeUI/Upgrades/UpgradeButton3" unique_id=680399816]
 custom_minimum_size = Vector2(200, 200)
 custom_maximum_size = Vector2(200, 200)
-layout_mode = 0
-offset_right = 200.0
-offset_bottom = 200.0
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
 theme = ExtResource("21_83ifp")
 theme_override_constants/margin_left = 20
 theme_override_constants/margin_top = 20
@@ -13126,6 +13179,24 @@ text = "Claws Damage Increase: "
 fit_content = true
 horizontal_alignment = 1
 vertical_alignment = 2
+
+[node name="LevelUpLabel" type="Label" parent="LevelUpLayer/UpgradeUI" unique_id=1231827452]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -167.0
+offset_right = 122.0
+offset_bottom = -116.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Your Knowledge grows...
+Choose an upgrade:"
+horizontal_alignment = 1
+vertical_alignment = 1
 
 [node name="EndScreen" type="CanvasLayer" parent="." unique_id=329103570]
 unique_name_in_owner = true

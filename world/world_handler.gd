@@ -14,6 +14,7 @@ var is_night: bool = false
 @export var night_length: float = 30.0
 
 var normalized_timer: float
+var debug_day_selected: bool = false
 
 func _ready() -> void:
 	EventsBus.reset_to_day.connect(reset_to_day)
@@ -38,32 +39,38 @@ func _process(delta: float) -> void:
 	
 
 func _on_timer_timeout():
-	if RunStats.days_lasted > 6:
-		EventsBus.game_fail.emit()
-		return
-	is_night = not is_night
-	EventsBus.phase_changed.emit(is_night)
-	if is_night == true:
-		day_night_timer.start(night_length)
-		set_night_lights()
-		print("timer set to " + str(day_night_timer.wait_time))
-	
-	elif is_night == false:
+	if is_night:
 		RunStats.days_lasted += 1
-		if RunStats.days_lasted > 6:
+		if RunStats.days_lasted > 6 and not debug_day_selected:
 			EventsBus.game_fail.emit()
-		day_night_timer.start(day_length)
-		set_day_lights()
-		print("timer set to " + str(day_night_timer.wait_time))
+			return
+	_set_phase(not is_night)
 
-func reset_to_day(player_died: bool) -> void:
-	is_night = false
+func _set_phase(night: bool) -> void:
+	is_night = night
+	day_night_timer.start(night_length if is_night else day_length)
+	if is_night:
+		set_night_lights()
+	else:
+		set_day_lights()
 	EventsBus.phase_changed.emit(is_night)
-	
-	day_night_timer.wait_time = day_length
-	day_night_timer.start()
-	set_day_lights()
 	print("timer set to " + str(day_night_timer.wait_time))
+
+func reset_to_day(_player_died: bool) -> void:
+	_set_phase(false)
+
+func debug_set_day(day: int) -> void:
+	if not OS.is_debug_build() or day < 1 or day > 10:
+		push_error("Invalid debug day or debug mode unavailable: %d" % day)
+		return
+	var player := get_tree().get_first_node_in_group("Player")
+	if player == null or not player.has_method("teleport_to_spawn"):
+		push_error("Cannot set debug day: player spawn is unavailable.")
+		return
+	debug_day_selected = true
+	RunStats.days_lasted = day - 1
+	player.call("teleport_to_spawn")
+	_set_phase(false)
 
 
 func set_day_lights() -> void:

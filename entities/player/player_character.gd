@@ -242,7 +242,10 @@ func respawn_player(starting_position: Vector3):
 		return
 	update_health_ui()
 	global_position = starting_position
-	
+
+func teleport_to_spawn() -> void:
+	global_position = starting_position
+	velocity = Vector3.ZERO
 	
 func introlabelfade():
 	introlabel.visible = true

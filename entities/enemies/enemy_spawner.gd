@@ -9,11 +9,10 @@ extends Node3D
 @export var hp_scale_per_night : float = 0.25
 @export var boss_night_spawn_wait_multiplier : float = 2.0
 
-var _last_scaled_night : int = 0
-var _normal_spawn_wait_time : float
+var _base_spawn_wait_time : float
 
 func _ready():
-	_normal_spawn_wait_time = enemy_spawn_timer.wait_time
+	_base_spawn_wait_time = enemy_spawn_timer.wait_time
 	EventsBus.phase_changed.connect(toggle_spawns)
 	enemy_spawn_timer.timeout.connect(spawn_enemy)
 
@@ -24,11 +23,11 @@ func toggle_spawns(is_night):
 		for c in get_tree().get_nodes_in_group("Enemy"):
 			c.queue_free()
 	elif is_night == true:
-		if RunStats.days_lasted > _last_scaled_night:
-			_normal_spawn_wait_time = max(_normal_spawn_wait_time * spawn_wait_decay, min_spawn_wait_time)
-			_last_scaled_night = RunStats.days_lasted
+		var normal_spawn_wait_time : float = _base_spawn_wait_time
+		if RunStats.days_lasted > 0:
+			normal_spawn_wait_time = maxf(_base_spawn_wait_time * pow(spawn_wait_decay, RunStats.days_lasted), min_spawn_wait_time)
 		var is_boss_night : bool = RunStats.days_lasted == 5
-		enemy_spawn_timer.wait_time = _normal_spawn_wait_time * boss_night_spawn_wait_multiplier if is_boss_night else _normal_spawn_wait_time
+		enemy_spawn_timer.wait_time = normal_spawn_wait_time * boss_night_spawn_wait_multiplier if is_boss_night else normal_spawn_wait_time
 		enemy_spawn_timer.paused = false
 		enemy_spawn_timer.start()
 		if is_boss_night:

@@ -6,6 +6,8 @@ Gather. Upgrade. Survive. Repeat...
 
 Controls: **WASD / arrow keys** to move, **E / Space** to interact, and **Esc** to pause.
 
+In debug builds, use **F3** or the Debug button to select day 1–10 and return to spawn. Selecting a day starts daytime and disables the normal time-limit loss for that run.
+
 In this survivor like you are cursed to live through each night in a cursed werewolf form. Use the precious time you have during the day to prepare yourself for the transformation and the creatures it draws.
 
 *SHIFT* - Game Jam Theme

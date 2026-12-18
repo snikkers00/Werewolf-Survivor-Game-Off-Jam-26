@@ -1,6 +1,7 @@
 extends Node
 
 
+# Completed nights; the current day is days_lasted + 1.
 var days_lasted : int = 0
 var resources_gathered : int = 0
 var total_exp_gained : float = 0.0
