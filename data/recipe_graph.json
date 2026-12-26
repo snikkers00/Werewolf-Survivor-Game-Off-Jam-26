@@ -1,0 +1,622 @@
+{
+  "schema_version": "1.0",
+  "graph_meta": {
+	"name": "Bone Charm Reliquary (2.5D Survivors)",
+	"description": "Meta-progression tree where enemies drop Bones, Soul Shards, and Cursed Iron to forge permanent multi-rank charm upgrades.",
+	"exported_at": "2026-12-26T17:12:10.220Z"
+  },
+  "nodes": {
+	"bones": {
+	  "id": "bones",
+	  "type": "resource",
+	  "name": "Bones",
+	  "description": "Brittle skeletal fragments dropped by horde enemies.",
+	  "category": "drop",
+	  "tags": [
+		"common",
+        "enemy_drop"
+	  ],
+	  "icon": "res://assets/icons/bones.png",
+	  "stat_definitions": [],
+	  "drop_amount": 25
+	},
+	"soul_shards": {
+	  "id": "soul_shards",
+	  "type": "resource",
+	  "name": "Soul Shards",
+	  "description": "Pale embers harvested from elite wraiths.",
+	  "category": "drop",
+	  "tags": [
+		"uncommon",
+        "elite_drop"
+	  ],
+	  "icon": "res://assets/icons/soul_shards.png",
+	  "stat_definitions": [],
+	  "drop_amount": 8
+	},
+	"cursed_iron": {
+	  "id": "cursed_iron",
+	  "type": "resource",
+	  "name": "Cursed Iron",
+	  "description": "Heavy dark-iron scrap recovered from crypt bosses.",
+	  "category": "drop",
+	  "tags": [
+		"rare",
+        "boss_drop"
+	  ],
+	  "icon": "res://assets/icons/cursed_iron.png",
+	  "stat_definitions": [],
+	  "drop_amount": 4
+	},
+	"bone_dust": {
+	  "id": "bone_dust",
+	  "type": "item",
+	  "name": "Bone Dust",
+	  "description": "Finely ground calcium powder used to bind charm runes.",
+	  "category": "material",
+	  "tags": [
+		"refined",
+        "charm_mat"
+	  ],
+	  "icon": "res://assets/icons/bone_dust.png",
+	  "stat_definitions": [],
+	  "craft_output_qty": 2
+	},
+	"bone_charm": {
+	  "id": "bone_charm",
+	  "type": "upgrade",
+	  "name": "Bone Charm",
+	  "description": "Foundational permanent talisman that bolsters max health and unlocks defensive charms.",
+	  "category": "charm",
+	  "tags": [
+		"permanent",
+		"foundation",
+        "defensive"
+	  ],
+	  "icon": "res://assets/icons/bone_charm.png",
+	  "stat_definitions": [
+		{
+		  "key": "max_hp_bonus",
+		  "value": 15,
+		  "per_rank": 15,
+		  "unit": "HP"
+		},
+		{
+		  "key": "armor",
+		  "value": 1,
+		  "per_rank": 1
+		}
+	  ],
+	  "max_rank": 3,
+	  "cost_scaling": {
+		"mode": "linear",
+		"factor": 0.5
+	  },
+	  "ranks": [
+		{
+		  "rank": 1,
+		  "consumes": {
+			"bones": 15
+		  },
+		  "requires": {},
+		  "stats": {
+			"max_hp_bonus": 15,
+			"armor": 1
+		  }
+		},
+		{
+		  "rank": 2,
+		  "consumes": {
+			"bones": 23
+		  },
+		  "requires": {},
+		  "stats": {
+			"max_hp_bonus": 30,
+			"armor": 2
+		  }
+		},
+		{
+		  "rank": 3,
+		  "consumes": {
+			"bones": 30
+		  },
+		  "requires": {},
+		  "stats": {
+			"max_hp_bonus": 45,
+			"armor": 3
+		  }
+		}
+	  ]
+	},
+	"sanctified_core": {
+	  "id": "sanctified_core",
+	  "type": "item",
+	  "name": "Sanctified Core",
+	  "description": "Volatile reliquary core forged from soul shards and cursed iron.",
+	  "category": "material",
+	  "tags": [
+		"refined",
+        "relic_mat"
+	  ],
+	  "icon": "res://assets/icons/sanctified_core.png",
+	  "stat_definitions": [],
+	  "craft_output_qty": 1
+	},
+	"cooldown_shield": {
+	  "id": "cooldown_shield",
+	  "type": "upgrade",
+	  "name": "Cooldown Shield",
+	  "description": "Periodically raises a bone barrier that absorbs the next incoming hit.",
+	  "category": "charm",
+	  "tags": [
+		"permanent",
+		"defensive",
+        "shield"
+	  ],
+	  "icon": "res://assets/icons/cooldown_shield.png",
+	  "stat_definitions": [
+		{
+		  "key": "cooldown_sec",
+		  "value": 12,
+		  "per_rank": -2,
+		  "unit": "s"
+		},
+		{
+		  "key": "shield_charges",
+		  "value": 1,
+		  "per_rank": 0
+		},
+		{
+		  "key": "blocks_projectiles",
+		  "value": true
+		}
+	  ],
+	  "max_rank": 3,
+	  "cost_scaling": {
+		"mode": "linear",
+		"factor": 0.5
+	  },
+	  "ranks": [
+		{
+		  "rank": 1,
+		  "consumes": {
+			"bones": 20,
+			"bone_dust": 1
+		  },
+		  "requires": {
+			"bone_charm": 1
+		  },
+		  "stats": {
+			"cooldown_sec": 12,
+			"shield_charges": 1,
+			"blocks_projectiles": true
+		  }
+		},
+		{
+		  "rank": 2,
+		  "consumes": {
+			"bones": 30,
+			"bone_dust": 2
+		  },
+		  "requires": {
+			"bone_charm": 1
+		  },
+		  "stats": {
+			"cooldown_sec": 10,
+			"shield_charges": 1,
+			"blocks_projectiles": true
+		  }
+		},
+		{
+		  "rank": 3,
+		  "consumes": {
+			"bones": 40,
+			"bone_dust": 2
+		  },
+		  "requires": {
+			"bone_charm": 1
+		  },
+		  "stats": {
+			"cooldown_sec": 8,
+			"shield_charges": 1,
+			"blocks_projectiles": true
+		  }
+		}
+	  ]
+	},
+	"spectral_dash": {
+	  "id": "spectral_dash",
+	  "type": "upgrade",
+	  "name": "Spectral Dash",
+	  "description": "Shortens phase-dash recharge and briefly turns the player intangible.",
+	  "category": "charm",
+	  "tags": [
+		"permanent",
+        "mobility"
+	  ],
+	  "icon": "res://assets/icons/spectral_dash.png",
+	  "stat_definitions": [
+		{
+		  "key": "dash_cooldown_sec",
+		  "value": 5,
+		  "per_rank": -0.75,
+		  "unit": "s"
+		},
+		{
+		  "key": "invuln_sec",
+		  "value": 0.35,
+		  "per_rank": 0.1,
+		  "unit": "s"
+		}
+	  ],
+	  "max_rank": 3,
+	  "cost_scaling": {
+		"mode": "multiplier",
+		"factor": 1.6
+	  },
+	  "ranks": [
+		{
+		  "rank": 1,
+		  "consumes": {
+			"soul_shards": 6
+		  },
+		  "requires": {
+			"bone_charm": 1
+		  },
+		  "stats": {
+			"dash_cooldown_sec": 5,
+			"invuln_sec": 0.35
+		  }
+		},
+		{
+		  "rank": 2,
+		  "consumes": {
+			"soul_shards": 10
+		  },
+		  "requires": {
+			"bone_charm": 1
+		  },
+		  "stats": {
+			"dash_cooldown_sec": 4.25,
+			"invuln_sec": 0.45
+		  }
+		},
+		{
+		  "rank": 3,
+		  "consumes": {
+			"soul_shards": 15
+		  },
+		  "requires": {
+			"bone_charm": 1
+		  },
+		  "stats": {
+			"dash_cooldown_sec": 3.5,
+			"invuln_sec": 0.55
+		  }
+		}
+	  ]
+	},
+	"vampiric_sigil": {
+	  "id": "vampiric_sigil",
+	  "type": "upgrade",
+	  "name": "Vampiric Sigil",
+	  "description": "Chance on enemy slay to siphon vitality into the charm bearer.",
+	  "category": "relic",
+	  "tags": [
+		"permanent",
+		"sustain",
+        "offensive"
+	  ],
+	  "icon": "res://assets/icons/vampiric_sigil.png",
+	  "stat_definitions": [
+		{
+		  "key": "lifesteal_pct",
+		  "value": 3,
+		  "per_rank": 2,
+		  "unit": "%"
+		},
+		{
+		  "key": "heal_on_elite",
+		  "value": 5,
+		  "per_rank": 3,
+		  "unit": "HP"
+		}
+	  ],
+	  "max_rank": 3,
+	  "cost_scaling": {
+		"mode": "custom",
+		"factor": 1,
+		"custom_multipliers": [
+		  1,
+		  2,
+		  3.5
+		]
+	  },
+	  "ranks": [
+		{
+		  "rank": 1,
+		  "consumes": {
+			"sanctified_core": 1,
+			"bone_dust": 2
+		  },
+		  "requires": {},
+		  "stats": {
+			"lifesteal_pct": 3,
+			"heal_on_elite": 5
+		  }
+		},
+		{
+		  "rank": 2,
+		  "consumes": {
+			"sanctified_core": 2,
+			"bone_dust": 4
+		  },
+		  "requires": {},
+		  "stats": {
+			"lifesteal_pct": 5,
+			"heal_on_elite": 8
+		  }
+		},
+		{
+		  "rank": 3,
+		  "consumes": {
+			"sanctified_core": 4,
+			"bone_dust": 7
+		  },
+		  "requires": {},
+		  "stats": {
+			"lifesteal_pct": 7,
+			"heal_on_elite": 11
+		  }
+		}
+	  ]
+	},
+	"thorns_aegis": {
+	  "id": "thorns_aegis",
+	  "type": "upgrade",
+	  "name": "Thorns Aegis",
+	  "description": "When Cooldown Shield shatters, erupts bone splinters that damage nearby foes.",
+	  "category": "charm",
+	  "tags": [
+		"permanent",
+		"defensive",
+        "evolution"
+	  ],
+	  "icon": "res://assets/icons/thorns_aegis.png",
+	  "stat_definitions": [
+		{
+		  "key": "burst_damage",
+		  "value": 45,
+		  "per_rank": 25,
+		  "unit": "DMG"
+		},
+		{
+		  "key": "burst_radius",
+		  "value": 2.5,
+		  "per_rank": 0.75,
+		  "unit": "m"
+		}
+	  ],
+	  "max_rank": 3,
+	  "cost_scaling": {
+		"mode": "multiplier",
+		"factor": 1.5
+	  },
+	  "ranks": [
+		{
+		  "rank": 1,
+		  "consumes": {
+			"sanctified_core": 1,
+			"cursed_iron": 3
+		  },
+		  "requires": {
+			"cooldown_shield": 2
+		  },
+		  "stats": {
+			"burst_damage": 45,
+			"burst_radius": 2.5
+		  }
+		},
+		{
+		  "rank": 2,
+		  "consumes": {
+			"sanctified_core": 2,
+			"cursed_iron": 5
+		  },
+		  "requires": {
+			"cooldown_shield": 2
+		  },
+		  "stats": {
+			"burst_damage": 70,
+			"burst_radius": 3.25
+		  }
+		},
+		{
+		  "rank": 3,
+		  "consumes": {
+			"sanctified_core": 2,
+			"cursed_iron": 7
+		  },
+		  "requires": {
+			"cooldown_shield": 2
+		  },
+		  "stats": {
+			"burst_damage": 95,
+			"burst_radius": 4
+		  }
+		}
+	  ]
+	}
+  },
+  "recipes": {
+	"bone_dust": {
+	  "output_id": "bone_dust",
+	  "output_qty": 2,
+	  "consumes": [
+		{
+		  "id": "bones",
+		  "qty": 10
+		}
+	  ],
+	  "requires": []
+	},
+	"bone_charm": {
+	  "output_id": "bone_charm",
+	  "output_qty": 1,
+	  "consumes": [
+		{
+		  "id": "bones",
+		  "qty": 15
+		}
+	  ],
+	  "requires": []
+	},
+	"sanctified_core": {
+	  "output_id": "sanctified_core",
+	  "output_qty": 1,
+	  "consumes": [
+		{
+		  "id": "soul_shards",
+		  "qty": 4
+		},
+		{
+		  "id": "cursed_iron",
+		  "qty": 2
+		}
+	  ],
+	  "requires": []
+	},
+	"cooldown_shield": {
+	  "output_id": "cooldown_shield",
+	  "output_qty": 1,
+	  "consumes": [
+		{
+		  "id": "bones",
+		  "qty": 20
+		},
+		{
+		  "id": "bone_dust",
+		  "qty": 1
+		}
+	  ],
+	  "requires": [
+		{
+		  "id": "bone_charm",
+		  "min_rank": 1
+		}
+	  ]
+	},
+	"spectral_dash": {
+	  "output_id": "spectral_dash",
+	  "output_qty": 1,
+	  "consumes": [
+		{
+		  "id": "soul_shards",
+		  "qty": 6
+		}
+	  ],
+	  "requires": [
+		{
+		  "id": "bone_charm",
+		  "min_rank": 1
+		}
+	  ]
+	},
+	"vampiric_sigil": {
+	  "output_id": "vampiric_sigil",
+	  "output_qty": 1,
+	  "consumes": [
+		{
+		  "id": "sanctified_core",
+		  "qty": 1
+		},
+		{
+		  "id": "bone_dust",
+		  "qty": 2
+		}
+	  ],
+	  "requires": []
+	},
+	"thorns_aegis": {
+	  "output_id": "thorns_aegis",
+	  "output_qty": 1,
+	  "consumes": [
+		{
+		  "id": "sanctified_core",
+		  "qty": 1
+		},
+		{
+		  "id": "cursed_iron",
+		  "qty": 3
+		}
+	  ],
+	  "requires": [
+		{
+		  "id": "cooldown_shield",
+		  "min_rank": 2
+		}
+	  ]
+	}
+  },
+  "_editor": {
+	"glyphs": {
+	  "bones": "🦴",
+	  "soul_shards": "◈",
+	  "cursed_iron": "⬢",
+	  "bone_dust": "✧",
+	  "bone_charm": "☥",
+	  "sanctified_core": "❖",
+	  "cooldown_shield": "🛡",
+	  "spectral_dash": "✦",
+	  "vampiric_sigil": "☾",
+	  "thorns_aegis": "✹"
+	},
+	"positions": {
+	  "bones": {
+		"x": 60,
+		"y": 80
+	  },
+	  "soul_shards": {
+		"x": 60,
+		"y": 290
+	  },
+	  "cursed_iron": {
+		"x": 60,
+		"y": 500
+	  },
+	  "bone_dust": {
+		"x": 380,
+		"y": 80
+	  },
+	  "bone_charm": {
+		"x": 380,
+		"y": 290
+	  },
+	  "sanctified_core": {
+		"x": 380,
+		"y": 500
+	  },
+	  "cooldown_shield": {
+		"x": 710,
+		"y": 120
+	  },
+	  "spectral_dash": {
+		"x": 720,
+		"y": 340
+	  },
+	  "vampiric_sigil": {
+		"x": 710,
+		"y": 540
+	  },
+	  "thorns_aegis": {
+		"x": 1060,
+		"y": 260
+	  }
+	},
+	"viewport": {
+	  "x": 9,
+	  "y": 249,
+	  "zoom": 0.5724927325581395
+	}
+  }
+}

@@ -5,8 +5,7 @@ enum ResourceType {
 	STONE
 }
 
-@onready var wood_label : Label
-@onready var stone_label : Label
+signal resources_changed(wood: int, stone: int)
 
 var resource_rate : float = 1.0
 var current_wood : int
@@ -16,7 +15,7 @@ func reset_resources() -> void:
 	current_wood = 0
 	current_stone = 0
 	resource_rate = 1.0
-	update_resource_ui()
+	resources_changed.emit(current_wood, current_stone)
 
 
 func gain_resource(resource_type : ResourceType, amount : int) -> void:
@@ -30,14 +29,7 @@ func gain_resource(resource_type : ResourceType, amount : int) -> void:
 		print("Gained stone")
 		RunStats.resources_gathered += amount * resource_rate
 		
-	update_resource_ui()
-		
-
-func update_resource_ui() -> void:
-	if wood_label:
-		wood_label.text = ": " + str(current_wood)
-	if stone_label:
-		stone_label.text = ": " + str(current_stone)
+	resources_changed.emit(current_wood, current_stone)
 
 
 func try_spend(wood: int, stone: int) -> bool:
@@ -45,5 +37,5 @@ func try_spend(wood: int, stone: int) -> bool:
 		return false
 	current_wood -= wood
 	current_stone -= stone
-	update_resource_ui()
+	resources_changed.emit(current_wood, current_stone)
 	return true

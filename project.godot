@@ -50,6 +50,7 @@ Enemy=""
 Timer=""
 Attack=""
 Point_to=""
+NightSkillBoxes=""
 
 [input]
 

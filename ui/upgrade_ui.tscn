@@ -1,0 +1,290 @@
+[gd_scene format=3 uid="uid://nwrfxy4sfe01"]
+
+[ext_resource type="Theme" uid="uid://6kamfp5c2f81" path="res://default_theme.tres" id="1_j48yi"]
+[ext_resource type="Script" uid="uid://dn5ohw70i34cm" path="res://ui/upgrade_ui.gd" id="2_4evy8"]
+[ext_resource type="Script" uid="uid://diqhnlttuvp4x" path="res://entities/player/upgrades/upgrade.gd" id="3_f40d8"]
+[ext_resource type="Resource" uid="uid://dyb0veehkybt1" path="res://entities/player/upgrades/resources/claw_damage_increase.tres" id="4_0g4ya"]
+[ext_resource type="Resource" uid="uid://dhmidccp00ikq" path="res://entities/player/upgrades/resources/move_speed.tres" id="5_x72gk"]
+[ext_resource type="Resource" uid="uid://ddg5kbjtn2s5d" path="res://entities/player/upgrades/resources/claw_attack_speed.tres" id="6_ehs8w"]
+[ext_resource type="Resource" uid="uid://bm4orx4j6bet3" path="res://entities/player/upgrades/resources/Health_increase.tres" id="7_qqhyw"]
+[ext_resource type="Resource" uid="uid://cpwar8na6vsh5" path="res://entities/player/upgrades/resources/exp_gain.tres" id="8_yt66k"]
+[ext_resource type="Resource" uid="uid://ua35a8eyqrvs" path="res://entities/player/upgrades/resources/resource_gain.tres" id="9_7pap5"]
+[ext_resource type="StyleBox" uid="uid://bvxjktmlxd6xp" path="res://ui/upgradebox_normal.tres" id="10_382tt"]
+[ext_resource type="StyleBox" uid="uid://csb47j7n4xoyy" path="res://ui/upgradebox_pressed.tres" id="11_giq51"]
+[ext_resource type="StyleBox" uid="uid://bmtlikpa74git" path="res://ui/upgradebox_hover.tres" id="12_dluj4"]
+[ext_resource type="Texture2D" uid="uid://w3x1deecsmj6" path="res://entities/player/attacks/claw-slashes.svg" id="13_rmi1x"]
+[ext_resource type="FontFile" uid="uid://c4gbpwe4uou0s" path="res://ui/Kenney Pixel.ttf" id="14_hkt5s"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fhqb0"]
+bg_color = Color(0, 0, 0, 0.25)
+corner_detail = 20
+
+[sub_resource type="FontVariation" id="FontVariation_toecx"]
+base_font = ExtResource("14_hkt5s")
+variation_embolden = 0.3
+spacing_glyph = 1
+
+[sub_resource type="LabelSettings" id="LabelSettings_toecx"]
+font = SubResource("FontVariation_toecx")
+font_size = 24
+
+[node name="UpgradeUI" type="Control" unique_id=2006417815]
+process_mode = 2
+visible = false
+layout_mode = 3
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -20.0
+offset_right = 20.0
+offset_bottom = 20.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_j48yi")
+script = ExtResource("2_4evy8")
+all_upgrades = Array[ExtResource("3_f40d8")]([ExtResource("4_0g4ya"), ExtResource("5_x72gk"), ExtResource("6_ehs8w"), ExtResource("7_qqhyw"), ExtResource("8_yt66k"), ExtResource("9_7pap5")])
+
+[node name="Panel" type="Panel" parent="." unique_id=1064446258]
+custom_minimum_size = Vector2(600, 400)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -300.0
+offset_top = -200.0
+offset_right = 300.0
+offset_bottom = 200.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_fhqb0")
+
+[node name="Upgrades" type="HBoxContainer" parent="." unique_id=1390138792]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(600, 200)
+custom_maximum_size = Vector2(600, 600)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_j48yi")
+alignment = 1
+
+[node name="UpgradeButton1" type="Button" parent="Upgrades" unique_id=54491052]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(180, 200)
+layout_mode = 2
+theme = ExtResource("1_j48yi")
+theme_override_styles/normal = ExtResource("10_382tt")
+theme_override_styles/pressed = ExtResource("11_giq51")
+theme_override_styles/hover = ExtResource("12_dluj4")
+
+[node name="MarginContainer" type="MarginContainer" parent="Upgrades/UpgradeButton1" unique_id=513995099]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_j48yi")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="UpgradeIcon" type="TextureRect" parent="Upgrades/UpgradeButton1/MarginContainer" unique_id=1998107016]
+modulate = Color(0, 0, 0, 1)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("1_j48yi")
+texture = ExtResource("13_rmi1x")
+
+[node name="UpgradeNameLabel" type="Label" parent="Upgrades/UpgradeButton1/MarginContainer" unique_id=1024240048]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("1_j48yi")
+text = "Harder Claws"
+label_settings = SubResource("LabelSettings_toecx")
+horizontal_alignment = 1
+
+[node name="UpgradeDescLabel" type="RichTextLabel" parent="Upgrades/UpgradeButton1/MarginContainer" unique_id=1693949548]
+custom_minimum_size = Vector2(50, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme = ExtResource("1_j48yi")
+theme_override_font_sizes/normal_font_size = 24
+text = "Claws Damage Increase: "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="UpgradeButton2" type="Button" parent="Upgrades" unique_id=296940211]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(180, 200)
+layout_mode = 2
+theme = ExtResource("1_j48yi")
+theme_override_styles/normal = ExtResource("10_382tt")
+theme_override_styles/pressed = ExtResource("11_giq51")
+theme_override_styles/hover = ExtResource("12_dluj4")
+
+[node name="MarginContainer" type="MarginContainer" parent="Upgrades/UpgradeButton2" unique_id=1991651872]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme = ExtResource("1_j48yi")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="UpgradeIcon" type="TextureRect" parent="Upgrades/UpgradeButton2/MarginContainer" unique_id=37723415]
+modulate = Color(0, 0, 0, 1)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("1_j48yi")
+texture = ExtResource("13_rmi1x")
+
+[node name="UpgradeNameLabel" type="Label" parent="Upgrades/UpgradeButton2/MarginContainer" unique_id=1920415154]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("1_j48yi")
+text = "Harder Claws"
+label_settings = SubResource("LabelSettings_toecx")
+horizontal_alignment = 1
+
+[node name="UpgradeDescLabel" type="RichTextLabel" parent="Upgrades/UpgradeButton2/MarginContainer" unique_id=119828147]
+custom_minimum_size = Vector2(50, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme = ExtResource("1_j48yi")
+theme_override_font_sizes/normal_font_size = 24
+text = "Claws Damage Increase: "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="UpgradeButton3" type="Button" parent="Upgrades" unique_id=1559572361]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 0)
+custom_maximum_size = Vector2(180, 200)
+layout_mode = 2
+theme = ExtResource("1_j48yi")
+theme_override_styles/normal = ExtResource("10_382tt")
+theme_override_styles/pressed = ExtResource("11_giq51")
+theme_override_styles/hover = ExtResource("12_dluj4")
+
+[node name="MarginContainer" type="MarginContainer" parent="Upgrades/UpgradeButton3" unique_id=770635782]
+custom_minimum_size = Vector2(200, 200)
+custom_maximum_size = Vector2(200, 200)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -100.0
+offset_top = -100.0
+offset_right = 100.0
+offset_bottom = 100.0
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_j48yi")
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
+
+[node name="UpgradeIcon" type="TextureRect" parent="Upgrades/UpgradeButton3/MarginContainer" unique_id=161536981]
+modulate = Color(0, 0, 0, 1)
+custom_maximum_size = Vector2(100, 100)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+mouse_filter = 2
+theme = ExtResource("1_j48yi")
+texture = ExtResource("13_rmi1x")
+
+[node name="UpgradeNameLabel" type="Label" parent="Upgrades/UpgradeButton3/MarginContainer" unique_id=1177278533]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 0
+theme = ExtResource("1_j48yi")
+text = "Harder Claws"
+label_settings = SubResource("LabelSettings_toecx")
+horizontal_alignment = 1
+
+[node name="UpgradeDescLabel" type="RichTextLabel" parent="Upgrades/UpgradeButton3/MarginContainer" unique_id=1802161868]
+custom_minimum_size = Vector2(50, 60)
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 8
+mouse_filter = 2
+theme = ExtResource("1_j48yi")
+theme_override_font_sizes/normal_font_size = 24
+text = "Claws Damage Increase: "
+fit_content = true
+horizontal_alignment = 1
+vertical_alignment = 2
+
+[node name="LevelUpLabel" type="Label" parent="." unique_id=367950323]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -122.0
+offset_top = -167.0
+offset_right = 122.0
+offset_bottom = -116.0
+grow_horizontal = 2
+grow_vertical = 2
+text = "Your Knowledge grows...
+Choose an upgrade:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[connection signal="pressed" from="Upgrades/UpgradeButton1" to="." method="_on_upgrade_button_1_pressed"]
+[connection signal="pressed" from="Upgrades/UpgradeButton2" to="." method="_on_upgrade_button_2_pressed"]
+[connection signal="pressed" from="Upgrades/UpgradeButton3" to="." method="_on_upgrade_button_3_pressed"]

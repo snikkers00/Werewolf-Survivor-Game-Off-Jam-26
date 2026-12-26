@@ -7,6 +7,9 @@ var upgrade1 : Upgrade
 var upgrade2 : Upgrade
 var upgrade3 : Upgrade
 
+func _ready():
+	EventsBus.upgrade_triggered.connect(check_and_update_upgrades)
+
 func check_and_update_upgrades():
 	var checked_upgrades = all_upgrades.duplicate()
 	checked_upgrades.shuffle()
@@ -23,6 +26,7 @@ func check_and_update_upgrades():
 	upgrade1 = checked_upgrades[0]
 	upgrade2 = checked_upgrades[1]
 	upgrade3 = checked_upgrades[2]
+	visible = true
 
 func apply_upgrade(upgrade):
 	EventsBus.upgrade_selected.emit(upgrade)

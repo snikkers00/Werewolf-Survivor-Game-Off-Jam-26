@@ -223,6 +223,7 @@ script = ExtResource("3_gnhdx")
 metadata/_custom_type_script = "uid://dmmwsrob8v0es"
 
 [node name="AttackManager" type="Node3D" parent="." unique_id=405674200]
+unique_name_in_owner = true
 script = ExtResource("4_wepyd")
 
 [node name="Slash" parent="AttackManager" unique_id=1363159713 instance=ExtResource("5_5nbuu")]

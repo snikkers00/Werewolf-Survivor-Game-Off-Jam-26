@@ -1,58 +1,81 @@
 [gd_scene format=3 uid="uid://cxxxvbje0ksu4"]
 
+[ext_resource type="Theme" uid="uid://6kamfp5c2f81" path="res://default_theme.tres" id="1_cgxv6"]
 [ext_resource type="Script" uid="uid://cp7o6jhs5pvvo" path="res://ui/ui_control.gd" id="1_loyqa"]
+[ext_resource type="Texture2D" uid="uid://bd8p1bai5c7xm" path="res://ui/assets/tile_0057.png" id="3_gqjwx"]
+[ext_resource type="Texture2D" uid="uid://b5powkpn8lsei" path="res://ui/assets/tile_0056.png" id="4_ifcnn"]
+[ext_resource type="Texture2D" uid="uid://gcxbx24iw3xs" path="res://ui/assets/tile_0058.png" id="5_wkd7h"]
+[ext_resource type="Texture2D" uid="uid://dnkxx5yd4uow5" path="res://ui/assets/tile_0026.png" id="6_pwti7"]
+[ext_resource type="Texture2D" uid="uid://w3x1deecsmj6" path="res://entities/player/attacks/claw-slashes.svg" id="7_pwti7"]
+[ext_resource type="Texture2D" uid="uid://c6ubotfc17s83" path="res://ui/assets/tile_0030.png" id="7_wkd7h"]
+[ext_resource type="Texture2D" uid="uid://d3b4r2we1blmw" path="res://world/base/images/tree-log.png" id="8_pwti7"]
+[ext_resource type="Texture2D" uid="uid://cdtytolrkt50l" path="res://world/base/images/rock-b.png" id="9_84x0y"]
 
 [sub_resource type="LabelSettings" id="LabelSettings_o6l3f"]
 font_size = 30
 
-[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_rsju0"]
-bg_color = Color(0.6745098, 0, 0, 1)
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fhqb0"]
+texture = ExtResource("3_gqjwx")
+modulate_color = Color(0, 0.60960835, 0.60960835, 1)
 
-[node name="UIControl" type="Control" unique_id=1825368193]
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o6l3f"]
+texture = ExtResource("3_gqjwx")
+modulate_color = Color(0, 1, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ehwp3"]
+texture = ExtResource("3_gqjwx")
+modulate_color = Color(0.60784316, 0.60784316, 0.60784316, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_il0i8"]
+texture = ExtResource("3_gqjwx")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xfsdc"]
+texture = ExtResource("6_pwti7")
+texture_margin_left = 5.0
+texture_margin_top = 4.0
+texture_margin_right = 5.0
+texture_margin_bottom = 4.0
+axis_stretch_horizontal = 2
+axis_stretch_vertical = 2
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_qju2h"]
+bg_color = Color(0, 0, 0.8901186, 0.75000006)
+border_width_left = 4
+border_width_top = 4
+border_width_right = 4
+border_width_bottom = 4
+border_color = Color(0.8001019, 0.8001019, 0.8001019, 0)
+
+[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_61two"]
+load_path = "res://.godot/imported/tile_0020.png-3cf02e68121c44792123aad0604ab8d0.ctex"
+
+[node name="UIControl" type="Control" unique_id=1267085550]
 layout_mode = 3
 anchors_preset = 0
 offset_right = 1152.0
 offset_bottom = 648.0
+theme = ExtResource("1_cgxv6")
 script = ExtResource("1_loyqa")
 
-[node name="MarginContainer" type="MarginContainer" parent="." unique_id=59919266]
-layout_mode = 0
-offset_right = 1152.0
-offset_bottom = 648.0
-theme_override_constants/margin_left = 25
-theme_override_constants/margin_top = 25
-theme_override_constants/margin_right = 25
-theme_override_constants/margin_bottom = 25
-
-[node name="WorldProgress" type="ProgressBar" parent="MarginContainer" unique_id=795923172]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(500, 40)
-custom_maximum_size = Vector2(500, 40)
-layout_mode = 2
-size_flags_horizontal = 4
-max_value = 15.0
-step = 1.0
-rounded = true
-show_percentage = false
-
-[node name="Day_NightLabel" type="Label" parent="." unique_id=354997610]
+[node name="Day_NightLabel" type="Label" parent="." unique_id=1563837163]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 5
 anchor_left = 0.5
 anchor_right = 0.5
-offset_left = -526.0
-offset_top = 32.0
-offset_right = 526.0
-offset_bottom = 74.0
+offset_left = -183.0
+offset_right = 183.0
+offset_bottom = 42.0
 grow_horizontal = 2
 size_flags_vertical = 0
+theme = ExtResource("1_cgxv6")
 text = "DAY"
 label_settings = SubResource("LabelSettings_o6l3f")
 horizontal_alignment = 1
 
-[node name="ExpBar" type="ProgressBar" parent="." unique_id=1785982555]
+[node name="ExpBar" type="ProgressBar" parent="." unique_id=295253120]
 unique_name_in_owner = true
+modulate = Color(0.7373294, 0.7373294, 0.7373294, 1)
 custom_minimum_size = Vector2(1000, 20)
 custom_maximum_size = Vector2(1000, 20)
 layout_mode = 1
@@ -68,51 +91,100 @@ offset_bottom = -12.0
 grow_horizontal = 2
 grow_vertical = 0
 size_flags_horizontal = 4
+theme = ExtResource("1_cgxv6")
+theme_override_styles/background = SubResource("StyleBoxTexture_fhqb0")
+theme_override_styles/fill = SubResource("StyleBoxTexture_o6l3f")
 max_value = 15.0
 step = 1.0
 rounded = true
 show_percentage = false
 
-[node name="LevelLabel" type="Label" parent="ExpBar" unique_id=646275091]
-unique_name_in_owner = true
+[node name="ExpLeftEnd" type="TextureRect" parent="ExpBar" unique_id=379116164]
+modulate = Color(0, 1, 1, 1)
 layout_mode = 1
-anchors_preset = 5
-anchor_left = 0.5
-anchor_right = 0.5
-offset_left = -27.0
-offset_right = 27.0
-offset_bottom = 23.0
-grow_horizontal = 2
-text = "Level 1"
-horizontal_alignment = 1
+anchors_preset = 4
+anchor_top = 0.5
+anchor_bottom = 0.5
+offset_left = -32.0
+offset_top = -16.0
+offset_bottom = 16.0
+grow_vertical = 2
+texture = ExtResource("4_ifcnn")
 
-[node name="PlayerHealthBar" type="ProgressBar" parent="." unique_id=204625390]
+[node name="ExpRightEnd" type="TextureRect" parent="ExpBar" unique_id=639241963]
+modulate = Color(0, 1, 1, 1)
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("5_wkd7h")
+
+[node name="PlayerHealthBar" type="ProgressBar" parent="." unique_id=600481145]
 unique_name_in_owner = true
+modulate = Color(0.7373294, 0.7373294, 0.7373294, 1)
 layout_mode = 0
 offset_left = 525.0
 offset_top = 581.0
 offset_right = 625.0
 offset_bottom = 608.0
-theme_override_styles/fill = SubResource("StyleBoxFlat_rsju0")
+theme = ExtResource("1_cgxv6")
+theme_override_styles/background = SubResource("StyleBoxTexture_ehwp3")
+theme_override_styles/fill = SubResource("StyleBoxTexture_il0i8")
 max_value = 50.0
 step = 1.0
 rounded = true
 show_percentage = false
 
-[node name="HealthLabel" type="Label" parent="PlayerHealthBar" unique_id=6857664]
+[node name="healthLeftEnd" type="TextureRect" parent="PlayerHealthBar" unique_id=1709178848]
+layout_mode = 1
+anchors_preset = 9
+anchor_bottom = 1.0
+offset_left = -32.0
+offset_top = -2.5
+offset_bottom = 2.5
+grow_vertical = 2
+texture = ExtResource("4_ifcnn")
+
+[node name="healthRightEnd" type="TextureRect" parent="PlayerHealthBar" unique_id=1618375014]
+layout_mode = 1
+anchors_preset = 6
+anchor_left = 1.0
+anchor_top = 0.5
+anchor_right = 1.0
+anchor_bottom = 0.5
+offset_top = -16.0
+offset_right = 32.0
+offset_bottom = 16.0
+grow_horizontal = 0
+grow_vertical = 2
+texture = ExtResource("5_wkd7h")
+
+[node name="HealthLabel" type="Label" parent="." unique_id=1872374223]
 unique_name_in_owner = true
 layout_mode = 1
-anchors_preset = 5
+anchors_preset = 8
 anchor_left = 0.5
+anchor_top = 0.5
 anchor_right = 0.5
-offset_left = -20.0
-offset_right = 20.0
-offset_bottom = 23.0
+anchor_bottom = 0.5
+offset_left = -27.0
+offset_top = 238.0
+offset_right = 25.0
+offset_bottom = 262.0
 grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_cgxv6")
 text = "10/10"
 horizontal_alignment = 1
 
-[node name="LivesLabel" type="Label" parent="PlayerHealthBar" unique_id=631428979]
+[node name="LivesLabel" type="Label" parent="." unique_id=1272161165]
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = 7
@@ -120,11 +192,238 @@ anchor_left = 0.5
 anchor_top = 1.0
 anchor_right = 0.5
 anchor_bottom = 1.0
-offset_left = -100.0
-offset_top = -52.0
-offset_right = 100.0
-offset_bottom = -25.0
+offset_left = 278.0
+offset_top = -57.0
+offset_right = 478.0
+offset_bottom = -30.0
 grow_horizontal = 2
 grow_vertical = 0
-horizontal_alignment = 1
+theme = ExtResource("1_cgxv6")
+text = "Lives Remaining: "
+horizontal_alignment = 2
 vertical_alignment = 1
+
+[node name="LevelLabel" type="Label" parent="." unique_id=1768276294]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -496.0
+offset_top = 590.0
+offset_right = -427.0
+offset_bottom = 614.0
+grow_horizontal = 2
+theme = ExtResource("1_cgxv6")
+text = "Level 1"
+horizontal_alignment = 1
+
+[node name="WorldProgress" type="ProgressBar" parent="." unique_id=1737198300]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(500, 25)
+custom_maximum_size = Vector2(500, 25)
+layout_mode = 0
+offset_left = 326.0
+offset_top = 25.0
+offset_right = 826.0
+offset_bottom = 50.0
+size_flags_horizontal = 4
+theme = ExtResource("1_cgxv6")
+theme_override_styles/background = SubResource("StyleBoxTexture_xfsdc")
+theme_override_styles/fill = SubResource("StyleBoxFlat_qju2h")
+max_value = 1.0
+step = 0.001
+value = 1.0
+show_percentage = false
+
+[node name="NightSkills" type="Panel" parent="." unique_id=1185427118]
+unique_name_in_owner = true
+layout_mode = 0
+offset_left = 33.0
+offset_top = 15.0
+offset_right = 283.0
+offset_bottom = 65.0
+
+[node name="BoxContainer" type="BoxContainer" parent="NightSkills" unique_id=1503150218]
+layout_mode = 0
+offset_right = 250.0
+offset_bottom = 50.0
+alignment = 1
+
+[node name="NightSkill1" type="NinePatchRect" parent="NightSkills/BoxContainer" unique_id=1626784319 groups=["NightSkillBoxes"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_61two")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="TextureRect" type="TextureRect" parent="NightSkills/BoxContainer/NightSkill1" unique_id=755101870]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -19.5
+offset_right = 19.0
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pwti7")
+expand_mode = 5
+
+[node name="NightSkill2" type="NinePatchRect" parent="NightSkills/BoxContainer" unique_id=728296066 groups=["NightSkillBoxes"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_61two")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="TextureRect" type="TextureRect" parent="NightSkills/BoxContainer/NightSkill2" unique_id=1704724409]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -19.5
+offset_right = 19.0
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pwti7")
+expand_mode = 5
+
+[node name="NightSkill3" type="NinePatchRect" parent="NightSkills/BoxContainer" unique_id=422227487 groups=["NightSkillBoxes"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_61two")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="TextureRect" type="TextureRect" parent="NightSkills/BoxContainer/NightSkill3" unique_id=123549270]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -19.5
+offset_right = 19.0
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pwti7")
+expand_mode = 5
+
+[node name="NightSkill4" type="NinePatchRect" parent="NightSkills/BoxContainer" unique_id=549270209 groups=["NightSkillBoxes"]]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(50, 50)
+layout_mode = 2
+texture = SubResource("CompressedTexture2D_61two")
+patch_margin_left = 1
+patch_margin_top = 1
+patch_margin_right = 1
+patch_margin_bottom = 1
+
+[node name="TextureRect" type="TextureRect" parent="NightSkills/BoxContainer/NightSkill4" unique_id=804553132]
+modulate = Color(0, 0, 0, 1)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -19.0
+offset_top = -19.5
+offset_right = 19.0
+offset_bottom = 19.5
+grow_horizontal = 2
+grow_vertical = 2
+texture = ExtResource("7_pwti7")
+expand_mode = 5
+
+[node name="DayResources" type="NinePatchRect" parent="." unique_id=258872170]
+unique_name_in_owner = true
+visible = false
+custom_minimum_size = Vector2(160, 55)
+layout_mode = 0
+offset_left = 50.0
+offset_top = 29.0
+offset_right = 279.0
+offset_bottom = 84.0
+theme = ExtResource("1_cgxv6")
+texture = ExtResource("7_wkd7h")
+region_rect = Rect2(0, 0, 32, 32)
+patch_margin_left = 4
+patch_margin_top = 4
+patch_margin_right = 4
+patch_margin_bottom = 4
+
+[node name="ResourceBox" type="BoxContainer" parent="DayResources" unique_id=168952593]
+custom_minimum_size = Vector2(150, 45)
+custom_maximum_size = Vector2(150, 45)
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -75.0
+offset_top = -22.5
+offset_right = 75.0
+offset_bottom = 22.5
+grow_horizontal = 2
+grow_vertical = 2
+theme = ExtResource("1_cgxv6")
+
+[node name="TextureRect" type="TextureRect" parent="DayResources/ResourceBox" unique_id=2065141032]
+layout_mode = 2
+theme = ExtResource("1_cgxv6")
+texture = ExtResource("8_pwti7")
+expand_mode = 3
+
+[node name="WoodLabel" type="Label" parent="DayResources/ResourceBox" unique_id=745914724]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_cgxv6")
+text = ": 0"
+
+[node name="TextureRect2" type="TextureRect" parent="DayResources/ResourceBox" unique_id=50619702]
+layout_mode = 2
+theme = ExtResource("1_cgxv6")
+texture = ExtResource("9_84x0y")
+expand_mode = 3
+
+[node name="StoneLabel" type="Label" parent="DayResources/ResourceBox" unique_id=440849337]
+unique_name_in_owner = true
+layout_mode = 2
+theme = ExtResource("1_cgxv6")
+text = ": 0"
+
+[node name="DeathFlash" type="ColorRect" parent="." unique_id=720195661]
+unique_name_in_owner = true
+modulate = Color(1, 1, 1, 0)
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.85, 0.05, 0.05, 0.65)

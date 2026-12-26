@@ -60,3 +60,6 @@ func apply_attack_upgrade(upgrade : Upgrade):
 				attack_area.damage += int(modifier)
 			Upgrade.StatModified.ATTACK_SPEED:
 				attack_timer.wait_time *= modifier
+
+func get_icon() -> Texture2D:
+	return attack_sprite

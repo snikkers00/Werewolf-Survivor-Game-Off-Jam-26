@@ -8,6 +8,7 @@ var is_night: bool = false
 
 @onready var intro_arrow_tree: Sprite3D = %introarrowtree
 @onready var intro_arrow_rock: Sprite3D = %introarrowrock
+@onready var intro_label: Label3D = %IntroLabel
 
 
 @export var day_length: float = 30.0
@@ -18,6 +19,7 @@ var debug_day_selected: bool = false
 
 func _ready() -> void:
 	EventsBus.reset_to_day.connect(reset_to_day)
+	EventsBus.request_debug_menu.connect(debug_set_day)
 	day_night_timer.start(day_length)
 	print("timer set to " + str(day_night_timer.wait_time))
 	animator.play("sunandmoonrotation")
@@ -27,6 +29,10 @@ func _ready() -> void:
 	intro_arrow_rock.visible = true
 	create_tween().tween_property(intro_arrow_tree, "visible", false, 10)
 	create_tween().tween_property(intro_arrow_rock, "visible", false, 10)
+	intro_label.visible = true
+	create_tween().tween_property(intro_label, "modulate", Color.TRANSPARENT, 10)
+	create_tween().tween_property(intro_label, "outline_modulate", Color.TRANSPARENT, 10)
+	get_tree().create_timer(10).timeout.connect(intro_label.hide)
 
 	if is_night:
 		set_night_lights()
@@ -36,6 +42,7 @@ func _ready() -> void:
 func _process(delta: float) -> void:
 	normalized_timer = clampf((day_night_timer.get_time_left() / day_night_timer.wait_time), 0.0, 1.0)
 	animator.seek((1.0 - normalized_timer) * animator.current_animation_length, true)
+	EventsBus.world_time_changed.emit(normalized_timer)
 	
 
 func _on_timer_timeout():
